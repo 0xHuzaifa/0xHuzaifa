@@ -43,7 +43,7 @@ I build full-stack products end to end: multi-tenant SaaS, AI assistants, backgr
   <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=0xHuzaifa&theme=github_dark" alt="Top languages" />
 </p>
 <p>
-  <img src="./profile/streak.svg?v=50447616680" alt="GitHub streak" />
+  <img src="./profile/streak.svg?v=50583634723" alt="GitHub streak" />
 </p>
 
 ### ✍️ Random Dev Quote
