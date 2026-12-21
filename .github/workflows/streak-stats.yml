@@ -17,11 +17,21 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Verify contribution token
+        env:
+          STREAK_STATS_TOKEN: ${{ secrets.STREAK_STATS_TOKEN }}
+        run: |
+          if [ -z "$STREAK_STATS_TOKEN" ]; then
+            echo "::error::Create the STREAK_STATS_TOKEN repository secret using a personal access token to include private contribution activity."
+            exit 1
+          fi
+
       - name: Generate streak stats
         uses: DenverCoder1/github-readme-streak-stats@v1
         with:
           options: user=${{ github.repository_owner }}&theme=github-dark-blue&hide_border=true&timezone=Asia%2FKarachi&disable_animations=true
           path: profile/streak.svg
+          token: ${{ secrets.STREAK_STATS_TOKEN }}
 
       - name: Refresh the GitHub image cache key
         env:
