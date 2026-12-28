@@ -2,7 +2,7 @@ name: Update streak stats
 
 on:
   schedule:
-    - cron: "15 0 * * *"
+    - cron: "23 */6 * * *"
   push:
     paths:
       - ".github/workflows/streak-stats.yml"
@@ -37,6 +37,10 @@ jobs:
         env:
           GITHUB_RUN_ID: ${{ github.run_id }}
         run: |
+          if git diff --quiet -- profile/streak.svg; then
+            echo "Streak SVG unchanged; keeping cache key."
+            exit 0
+          fi
           python - <<'PY'
           import os
           import re
